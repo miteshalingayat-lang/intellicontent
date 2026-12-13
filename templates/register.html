@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account – IntelliContent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="auth-card">
+        <div class="auth-logo"><i class="fa-solid fa-wand-magic-sparkles"></i><h2>IntelliContent</h2></div>
+        <p class="auth-tagline">Create Smarter. Rank Higher. Grow Faster.</p>
+        <h3>Create your account</h3>
+        <div class="error-message auth-error" id="authError" role="alert"></div>
+        <form data-auth="/api/register" novalidate>
+            <div class="form-group"><label for="name">Full name</label>
+                <input type="text" id="name" name="name" autocomplete="name" maxlength="60" placeholder="Your name" required></div>
+            <div class="form-group"><label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required></div>
+            <div class="form-group"><label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" required></div>
+            <div class="form-group"><label for="confirm">Confirm password</label>
+                <input type="password" id="confirm" name="confirm" autocomplete="new-password" placeholder="Re-enter password" required></div>
+            <button type="submit" class="primary-btn full-width"><i class="fa-solid fa-user-plus"></i> Create account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="{{ url_for('login_page') }}">Log in</a></p>
+    </div>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

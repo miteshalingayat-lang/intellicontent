@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliContent – AI Content Creation &amp; SEO Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <div class="logo"><i class="fa-solid fa-wand-magic-sparkles"></i><h2>IntelliContent</h2></div>
+    <h4>Menu</h4>
+    <a href="#" class="nav-link active" data-section="dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+    <h4>Tools</h4>
+    <a href="#" class="nav-link" data-section="writer"><i class="fa-solid fa-pen-nib"></i> AI Content Writer</a>
+    <a href="#" class="nav-link" data-section="seo"><i class="fa-solid fa-chart-line"></i> SEO Analyzer</a>
+    <a href="#" class="nav-link" data-section="keywords"><i class="fa-solid fa-key"></i> Keyword Research</a>
+    <a href="#" class="nav-link" data-section="enhancer"><i class="fa-solid fa-wand-sparkles"></i> Content Enhancer</a>
+    <h4>Manage</h4>
+    <a href="#" class="nav-link" data-section="library"><i class="fa-solid fa-folder-open"></i> Content Library</a>
+</aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <button id="menuToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p>Create Smarter. Rank Higher. Grow Faster.</p>
+        </div>
+        <div class="user-profile"><i class="fa-solid fa-circle-user"></i><span>{{ user.name }}</span><button class="secondary-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="content-section active" id="dashboard">
+        <div class="section-heading">
+            <h2>Welcome back, {{ user.name }}</h2>
+            <p>AI-powered content creation and basic SEO optimization in one place.</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><i class="fa-solid fa-box-archive"></i><h3>Saved Items</h3><h2 id="statTotal">0</h2></div>
+            <div class="stat-card"><i class="fa-solid fa-pen-nib"></i><h3>Generated</h3><h2 id="statGenerated">0</h2></div>
+            <div class="stat-card"><i class="fa-solid fa-wand-sparkles"></i><h3>Enhanced</h3><h2 id="statEnhanced">0</h2></div>
+            <div class="stat-card"><i class="fa-solid fa-robot"></i><h3>AI Model</h3><h2 style="font-size:15px">Gemini</h2></div>
+        </div>
+        <div class="card">
+            <h3>Recent Content</h3>
+            <div class="content-list" id="recentList"></div>
+        </div>
+    </section>
+
+    <!-- MODULE 1: WRITER -->
+    <section class="content-section" id="writer">
+        <div class="section-heading">
+            <h2>AI Content Writer</h2>
+            <p>Generate original content with Gemini AI.</p>
+        </div>
+        <div class="writer-container">
+            <form class="writer-form" id="writerForm">
+                <h3>Content Details</h3>
+                <div class="form-group"><label for="wTopic">Topic</label>
+                    <input id="wTopic" maxlength="300" placeholder="e.g. Benefits of remote work"></div>
+                <div class="form-group"><label for="wType">Content type</label>
+                    <select id="wType">{% for t in content_types %}<option>{{ t }}</option>{% endfor %}</select></div>
+                <div class="form-group"><label for="wAudience">Target audience</label>
+                    <input id="wAudience" maxlength="200" placeholder="e.g. Young professionals"></div>
+                <div class="form-group"><label for="wTone">Writing tone</label>
+                    <select id="wTone">{% for t in tones %}<option>{{ t }}</option>{% endfor %}</select></div>
+                <div class="form-group"><label for="wKeyword">Focus keyword</label>
+                    <input id="wKeyword" maxlength="100" placeholder="e.g. remote work productivity"></div>
+                <div class="form-group"><label for="wLength">Content length</label>
+                    <select id="wLength">{% for l in lengths %}<option {% if l == 'Medium' %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+                <button type="submit" class="primary-btn full-width" id="writerBtn"><i class="fa-solid fa-bolt"></i> Generate Content</button>
+            </form>
+            <div class="output-container">
+                <div class="output-header">
+                    <h3>Generated Content</h3>
+                    <div class="output-actions">
+                        <button class="secondary-btn" id="writerCopy"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <button class="secondary-btn" id="writerDownload"><i class="fa-solid fa-download"></i> Download</button>
+                        <button class="secondary-btn" id="writerSave"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+                    </div>
+                </div>
+                <div class="output-box" id="writerOutput">
+                    <div class="empty-state"><i class="fa-solid fa-file-lines"></i><h3>Nothing generated yet</h3><p>Fill in the form and click Generate Content.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 2: SEO -->
+    <section class="content-section" id="seo">
+        <div class="section-heading">
+            <h2>SEO Analyzer</h2>
+            <p>Check basic on-page SEO quality of your content.</p>
+        </div>
+        <div class="writer-container">
+            <form class="writer-form" id="seoForm">
+                <h3>Analyze Content</h3>
+                <div class="form-group"><label for="seoContent">Content text</label>
+                    <textarea id="seoContent" style="min-height:260px" placeholder="Paste your article or page content here..."></textarea></div>
+                <div class="form-group"><label for="seoKeyword">Target keyword</label>
+                    <input id="seoKeyword" maxlength="100" placeholder="e.g. remote work productivity"></div>
+                <button type="submit" class="primary-btn full-width" id="seoBtn"><i class="fa-solid fa-magnifying-glass-chart"></i> Analyze SEO</button>
+            </form>
+            <div class="output-container">
+                <div class="output-header"><h3>SEO Report</h3></div>
+                <div id="seoResults">
+                    <div class="empty-state"><i class="fa-solid fa-chart-pie"></i><h3>No report yet</h3><p>Paste content and click Analyze SEO.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 3: KEYWORDS -->
+    <section class="content-section" id="keywords">
+        <div class="section-heading">
+            <h2>Keyword Research</h2>
+            <p>Discover keyword ideas for your topic using AI.</p>
+        </div>
+        <div class="writer-container">
+            <form class="writer-form" id="keywordForm">
+                <h3>Research Details</h3>
+                <div class="form-group"><label for="kTopic">Topic or niche</label>
+                    <input id="kTopic" maxlength="200" placeholder="e.g. Healthy meal prep"></div>
+                <div class="form-group"><label for="kAudience">Target audience</label>
+                    <input id="kAudience" maxlength="200" placeholder="e.g. Busy college students"></div>
+                <div class="form-group"><label for="kIndustry">Industry (optional)</label>
+                    <input id="kIndustry" maxlength="100" placeholder="e.g. Food &amp; nutrition"></div>
+                <button type="submit" class="primary-btn full-width" id="keywordBtn"><i class="fa-solid fa-lightbulb"></i> Find Keywords</button>
+            </form>
+            <div class="output-container">
+                <div class="output-header">
+                    <h3>Keyword Ideas</h3>
+                    <div class="output-actions">
+                        <button class="secondary-btn" id="keywordCopyAll"><i class="fa-regular fa-copy"></i> Copy All</button>
+                    </div>
+                </div>
+                <div id="keywordOutput">
+                    <div class="empty-state"><i class="fa-solid fa-key"></i><h3>No keywords yet</h3><p>Enter a topic to get keyword ideas.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 4: ENHANCER -->
+    <section class="content-section" id="enhancer">
+        <div class="section-heading">
+            <h2>AI Content Enhancer</h2>
+            <p>Improve existing content with Gemini AI.</p>
+        </div>
+        <div class="stack-layout">
+            <form class="writer-form" id="enhanceForm">
+                <h3>Your Content</h3>
+                <div class="form-group"><label for="eContent">Existing content</label>
+                    <textarea id="eContent" style="min-height:200px" placeholder="Paste the content you want to improve..."></textarea></div>
+                <div class="form-row">
+                    <div class="form-group"><label for="eKeyword">Focus keyword (optional)</label>
+                        <input id="eKeyword" maxlength="100" placeholder="e.g. remote work"></div>
+                    <div class="form-group"><label for="eTone">Desired tone</label>
+                        <select id="eTone">{% for t in tones %}<option>{{ t }}</option>{% endfor %}</select></div>
+                    <div class="form-group"><label for="eObjective">Improvement objective</label>
+                        <select id="eObjective">{% for o in objectives %}<option>{{ o }}</option>{% endfor %}</select></div>
+                </div>
+                <button type="submit" class="primary-btn" id="enhanceBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Enhancement</button>
+            </form>
+            <div class="output-container">
+                <div class="output-header">
+                    <h3>Enhancement Result</h3>
+                    <div class="output-actions">
+                        <button class="secondary-btn" id="enhanceCopy"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <button class="secondary-btn" id="enhanceDownload"><i class="fa-solid fa-download"></i> Download</button>
+                        <button class="secondary-btn" id="enhanceSave"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+                    </div>
+                </div>
+                <div id="enhanceOutput">
+                    <div class="empty-state"><i class="fa-solid fa-wand-sparkles"></i><h3>No enhancement yet</h3><p>Paste content and choose an objective.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 5: LIBRARY -->
+    <section class="content-section" id="library">
+        <div class="section-heading">
+            <h2>Content Library</h2>
+            <p>All of your saved generated and enhanced content.</p>
+        </div>
+        <div class="content-list" id="libraryList"></div>
+    </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
